@@ -1,0 +1,26 @@
+name: check-commit-message
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions: { }
+
+jobs:
+  check:
+    name: Check commits
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: commit-check/commit-check-action@e2c84788bce53cc2a2cc758ef23f023c8b4a3ba4 # v2.27.0
+        env:
+          CCHK_AI_ATTRIBUTION: forbid
+        with:
+          message-ai-attribution: true
+          branch: false
