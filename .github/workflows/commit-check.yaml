@@ -18,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: commit-check/commit-check-action@2c190c631800653d55e967dda627548b10047962 # v2.28.2
+      - uses: commit-check/commit-check-action@28ec17a92f6f25f8cbfccfb58ddf4ae21ac4dd0a # v2.29.0
         env:
           CCHK_AI_ATTRIBUTION: forbid
         with:
